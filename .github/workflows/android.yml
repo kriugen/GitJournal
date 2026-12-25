@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 jobs:
   Build:
@@ -54,4 +55,5 @@ jobs:
           path: "*.apk"
           if-no-files-found: error
       - name: Publish Alpha
+        if: github.event_name == 'push'
         run: cd android && fastlane alphaBuild
